@@ -126,12 +126,35 @@ font-size:28px;
 <source src="hoso.mp4" type="video/mp4">
 </video>
 <br><br>
-<svg viewBox="0 0 220 220">
-<circle cx="70" cy="50" r="20" fill="#f5d0c5"/><circle cx="150" cy="50" r="20" fill="#f5d0c5"/>
-<path d="M55 75 q15 40 55 60 q40-20 55-60" fill="#ffd6d6"/>
-<path d="M75 70 q35 40 70 0" stroke="#ff8a8a" stroke-width="10" fill="none"/>
-<text x="20" y="190" font-size="18">🌹🌸🌷</text>
-</svg>
+<div style="margin:35px 0;text-align:center;">
+
+    <div style="font-size:70px;">
+        ⏳
+    </div>
+
+    <div style="
+        font-size:24px;
+        color:#8b0000;
+        font-weight:bold;
+        margin-top:12px;">
+        Keep this moment.
+    </div>
+
+    <div style="
+        font-size:20px;
+        color:#9b6b6b;
+        margin-top:10px;
+        font-style:italic;">
+        I hope it always makes you smile.
+    </div>
+<div style="
+    font-size:16px;
+    color:#b36b6b;
+    margin-top:16px;
+    letter-spacing:1px;">
+    ⏳ For Hos 3eni ❤️
+</div>
+
 <p><b>Happy Birthday, My Favorite Person ❤️🥹</b></p>
 </section>
 
@@ -174,7 +197,17 @@ function finish(){
         if(c) c.style.display = 'none';
     },4000);
 }
-function showMessage(){show('message')}
+function showMessage(){
+
+    document.querySelector('.flowers').style.display='none';
+
+    document.querySelectorAll('.heart').forEach(h=>h.remove());
+
+    const c=document.getElementById('confetti');
+    if(c)c.style.display='none';
+
+    show('message');
+}
 function showVideo(){
 document.getElementById('vid').style.display='block';
 document.getElementById('music').pause();
