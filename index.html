@@ -80,7 +80,7 @@ font-size:28px;
     <h2>Made with love</h2>
     <h3>by Nona ❤️</h3>
 </div>
-<audio id="music" autoplay loop>
+<audio id="music"loop>
 <source src="music.mp3" type="audio/mpeg">
 </audio>
 <div class="flowers"></div>
@@ -150,7 +150,11 @@ const qs=[
 ];
 let i=0;
 function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active')}
-function nextQ(){show('quiz');render()}
+function nextQ(){
+    document.getElementById("music").play().catch(()=>{});
+    show('quiz');
+    render();
+}
 function render(){
 q.textContent=qs[i][0];a.innerHTML='';msg.textContent='';
 qs[i][1].forEach((t,n)=>{let b=document.createElement('button');b.textContent=t;b.onclick=()=>pick(n);a.appendChild(b)})
